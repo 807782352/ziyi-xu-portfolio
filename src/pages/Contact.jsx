@@ -1,182 +1,121 @@
 import { useState } from "react";
+import { useLanguage } from "../i18n/context";
+import { EMAIL, SOCIAL } from "../content/content";
+import SectionHeading from "../ui/SectionHeading";
+import Reveal from "../ui/Reveal";
 import Button from "../ui/Button";
-import SectionHeader from "../ui/SectionHeader";
+import Icon from "../ui/Icon";
 
 // Web3Forms access keys are designed to be public (they only allow sending to the owner's inbox)
 const EMAIL_TOKEN = "5ecfee2f-cae1-4260-bdbc-07d8e236d56f";
 
-const INIT_FORM = {
-  firstName: "",
-  lastName: "",
-  email: "",
-  phone: "",
-  message: "",
-};
-
-const SEND_STATES = {
-  idle: { label: "Send Message", icon: "send" },
-  submitting: { label: "Submitting", icon: "hourglass_top" },
-  sent: { label: "Sent", icon: "check_circle" },
-  error: { label: "Try Again", icon: "refresh" },
-};
-
-const INPUT_STYLE =
-  "w-full rounded-lg bg-slate-100 px-3 py-2 placeholder-gray-500 focus:bg-slate-300 focus:font-bold focus:placeholder-gray-700";
+const INIT_FORM = { firstName: "", lastName: "", email: "", phone: "", message: "" };
 
 export default function Contact() {
-  const [formDetails, setFormDetails] = useState(INIT_FORM);
-  const [sendState, setSendState] = useState("idle");
-  const [message, setMessage] = useState("");
+  const { t } = useLanguage();
+  const c = t.contact;
+  const f = c.form;
 
-  const isSubmitting = sendState === "submitting";
+  const [form, setForm] = useState(INIT_FORM);
+  // idle | submitting | sent | error
+  const [state, setState] = useState("idle");
+
+  const update = (field) => (e) => {
+    setForm((prev) => ({ ...prev, [field]: e.target.value }));
+    if (state === "sent" || state === "error") setState("idle");
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (isSubmitting) return;
-
-    setSendState("submitting");
-    setMessage("");
+    if (state === "submitting") return;
+    setState("submitting");
 
     try {
-      const response = await fetch("https://api.web3forms.com/submit", {
+      const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({ ...formDetails, access_key: EMAIL_TOKEN }),
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          ...form,
+          access_key: EMAIL_TOKEN,
+          subject: `Portfolio message from ${form.firstName} ${form.lastName}`,
+        }),
       });
-      const result = await response.json();
-
-      if (!response.ok || !result.success) {
-        throw new Error(result.message || "Request failed");
-      }
-
-      setSendState("sent");
-      setMessage("Message sent successfully! I will get back to you soon.");
-      // only clear the form after a successful send
-      setFormDetails(INIT_FORM);
+      const result = await res.json();
+      if (!res.ok || !result.success) throw new Error(result.message);
+      setState("sent");
+      setForm(INIT_FORM); // only clear after a successful send
     } catch {
-      setSendState("error");
-      setMessage(
-        "Something went wrong, please try again later or email me directly.",
-      );
+      setState("error");
     }
   };
 
-  const onFormUpdate = (field, value) => {
-    setFormDetails((prev) => ({ ...prev, [field]: value }));
-    // let the user send another message after a success / error
-    if (sendState === "sent" || sendState === "error") setSendState("idle");
-  };
-
-  const { label, icon } = SEND_STATES[sendState];
+  const buttonLabel = { idle: f.send, submitting: f.sending, sent: f.sent, error: f.retry }[state];
 
   return (
-    <section className="container mx-auto text-white">
-      <SectionHeader
-        title="Contact Me"
-        subtitle="Feel free to email or text me"
-        id="contact"
-      />
-
-      <div className="contact-area flex flex-col gap-4 lg:grid lg:grid-cols-12 lg:gap-0">
-        <div className="contact-info col-span-3 col-start-1 flex flex-col gap-6 xl:col-start-2">
-          <div className="flex items-center gap-2">
-            <span className="material-symbols-outlined">location_on</span>
-            <span>Toronto, Canada</span>
-          </div>
-          <a
-            className="flex items-center gap-2 hover:text-orange-300"
-            href="mailto:kyrie807782352@gmail.com"
-          >
-            <span className="material-symbols-outlined">mail</span>
-            <span className="break-all">kyrie807782352@gmail.com</span>
-          </a>
-          <div>
-            <img
-              src="/images/contact-me-cartoon.webp"
-              alt="cartoon contact me image"
-              loading="lazy"
-              className="hidden w-[240px] rounded-full lg:block"
-            />
-          </div>
+    <section id="contact" className="container-page">
+      <div className="grid gap-12 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-16">
+        <div>
+          <SectionHeading label={c.label} title={c.title} subtitle={c.subtitle} />
+          <Reveal className="space-y-4 text-sm">
+            <a
+              href={`mailto:${EMAIL}`}
+              className="flex items-center gap-3 text-zinc-200 transition-colors hover:text-orange-300"
+            >
+              <Icon name="mail" className="h-5 w-5 text-zinc-500" />
+              <span className="break-all">{EMAIL}</span>
+            </a>
+            <p className="flex items-center gap-3 text-zinc-400">
+              <Icon name="pin" className="h-5 w-5 text-zinc-500" />
+              {c.location}
+            </p>
+            <div className="flex gap-3 pt-2">
+              <a
+                href={SOCIAL.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                className="rounded-full border border-white/10 p-2.5 text-zinc-300 transition-colors hover:border-white/30 hover:text-white"
+              >
+                <Icon name="linkedin" className="h-4 w-4" />
+              </a>
+              <a
+                href={SOCIAL.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
+                className="rounded-full border border-white/10 p-2.5 text-zinc-300 transition-colors hover:border-white/30 hover:text-white"
+              >
+                <Icon name="github" className="h-4 w-4" />
+              </a>
+            </div>
+          </Reveal>
         </div>
 
-        <form
-          className="contact-form col-span-8 col-start-5 flex flex-col items-center gap-4 text-slate-800 xl:col-span-7"
-          onSubmit={handleSubmit}
-        >
-          <input
-            className={INPUT_STYLE}
-            type="text"
-            name="firstName"
-            autoComplete="given-name"
-            placeholder="First Name"
-            value={formDetails.firstName}
-            onChange={(e) => onFormUpdate("firstName", e.target.value)}
-            required
-          />
-          <input
-            className={INPUT_STYLE}
-            type="text"
-            name="lastName"
-            autoComplete="family-name"
-            placeholder="Last Name"
-            value={formDetails.lastName}
-            onChange={(e) => onFormUpdate("lastName", e.target.value)}
-            required
-          />
-          <input
-            className={INPUT_STYLE}
-            type="email"
-            name="email"
-            autoComplete="email"
-            placeholder="Email"
-            value={formDetails.email}
-            onChange={(e) => onFormUpdate("email", e.target.value)}
-            required
-          />
-          <input
-            className={INPUT_STYLE}
-            type="tel"
-            name="phone"
-            autoComplete="tel"
-            placeholder="Phone (optional)"
-            value={formDetails.phone}
-            onChange={(e) => onFormUpdate("phone", e.target.value)}
-          />
-          <textarea
-            className={`${INPUT_STYLE} h-36 lg:h-44`}
-            name="message"
-            placeholder="Leave your message here..."
-            value={formDetails.message}
-            onChange={(e) => onFormUpdate("message", e.target.value)}
-            required
-          />
-          <Button
-            type="primary-slate-800"
-            htmlType="submit"
-            disabled={isSubmitting}
-            addClass="w-full lg:w-fit"
-          >
-            <span className="flex items-center justify-center gap-1 font-extrabold">
-              <span className="text-lg">{label}</span>
-              <span className="material-symbols-outlined">{icon}</span>
-            </span>
-          </Button>
+        <Reveal delay={100}>
+          <form onSubmit={handleSubmit} className="card space-y-4 p-6 md:p-8">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <input className="input" name="firstName" autoComplete="given-name" placeholder={f.firstName} aria-label={f.firstName} value={form.firstName} onChange={update("firstName")} required />
+              <input className="input" name="lastName" autoComplete="family-name" placeholder={f.lastName} aria-label={f.lastName} value={form.lastName} onChange={update("lastName")} required />
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <input className="input" type="email" name="email" autoComplete="email" placeholder={f.email} aria-label={f.email} value={form.email} onChange={update("email")} required />
+              <input className="input" type="tel" name="phone" autoComplete="tel" placeholder={f.phone} aria-label={f.phone} value={form.phone} onChange={update("phone")} />
+            </div>
+            <textarea className="input h-40 resize-y" name="message" placeholder={f.message} aria-label={f.message} value={form.message} onChange={update("message")} required />
 
-          {message && (
-            <span
-              role="status"
-              className={
-                sendState === "sent" ? "text-green-500" : "text-red-500"
-              }
-            >
-              {message}
-            </span>
-          )}
-        </form>
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <Button htmlType="submit" disabled={state === "submitting"} className="w-full sm:w-auto">
+                {buttonLabel}
+                <Icon name={state === "sent" ? "check" : "arrowRight"} />
+              </Button>
+              {(state === "sent" || state === "error") && (
+                <p role="status" className={`text-sm ${state === "sent" ? "text-emerald-400" : "text-red-400"}`}>
+                  {state === "sent" ? f.success : f.error}
+                </p>
+              )}
+            </div>
+          </form>
+        </Reveal>
       </div>
     </section>
   );

@@ -2,53 +2,71 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-ink-950 font-sans text-zinc-300;
+  }
+
+  ::selection {
+    @apply bg-orange-400/30 text-white;
+  }
+
+  /* leave room for the fixed navbar when jumping to a section */
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-orange-400/80 ring-offset-2 ring-offset-ink-950;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
 @layer components {
-  .yellow-red {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-6 md:px-10;
+  }
+
+  .brand-gradient {
     @apply bg-gradient-to-br from-yellow-300 via-orange-400 to-red-500;
   }
 
-  .highlight {
-    @apply hover:yellow-red font-extrabold hover:rounded-lg hover:text-slate-900 hover:scale-110 transition ease-in-out duration-300;
+  .eyebrow {
+    @apply font-mono text-xs uppercase tracking-[0.2em] text-orange-400;
   }
-}
 
-/* use for dynamic border in SkillItem */
-.skill-item {
-  @apply relative flex h-full w-full flex-col flex-wrap items-center justify-around gap-5 overflow-hidden rounded-3xl py-8;
-  position: relative;
-}
+  .card {
+    @apply rounded-2xl border border-white/10 bg-ink-900;
+  }
 
-.skill-item::before,
-.skill-item::after {
-  content: "";
-  position: absolute;
-}
+  .chip {
+    @apply inline-flex items-center rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs text-zinc-300;
+  }
 
-.skill-item::before {
-  @apply inset-1 z-10 rounded-3xl bg-slate-900;
-}
+  .link-underline {
+    @apply underline decoration-white/20 underline-offset-4 transition-colors hover:decoration-orange-400;
+  }
 
-.skill-item::after {
-  @apply -top-full left-[-100%] h-[300%] w-[300%] animate-fullSpin;
-  background-image: conic-gradient(var(--gradient-start), var(--gradient-end));
-}
-
-/* Swiper styling*/
-
-.swiper-pagination-bullet {
-  width: 16px;
-  height: 16px;
-  opacity: 1;
-  background: rgba(255, 255, 255, 0.2);
-}
-
-.swiper-pagination-bullet-active {
-  background: rgb(251 146 60);
-}
-
-/* eliminate the default transformX(-50) */
-.custom-pagination.swiper-pagination-horizontal.swiper-pagination-bullets.swiper-pagination-bullets-dynamic {
-  transform: translateX(0);
+  .input {
+    @apply w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-zinc-100 placeholder-zinc-500 transition-colors focus:border-orange-400/60 focus:bg-white/[0.05] focus:outline-none;
+  }
 }
 
 /* custom-font: subset to the single glyph "熠" used in the logo (2 MB -> <1 KB).

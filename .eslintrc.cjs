@@ -10,6 +10,7 @@ module.exports = {
   ignorePatterns: ['dist', '.eslintrc.cjs'],
   parserOptions: { ecmaVersion: 'latest', sourceType: 'module' },
   settings: { react: { version: '18.2' } },
+  overrides: [{ files: ['vite.config.js'], env: { node: true } }],
   plugins: ['react-refresh'],
   rules: {
     // this project does not use PropTypes

@@ -1,76 +1,65 @@
-import { TypeAnimation } from "react-type-animation";
+import { useLanguage } from "../i18n/context";
 import Button from "../ui/Button";
-import DownloadButton from "../ui/DownloadButton";
-import { useNavigate } from "react-router-dom";
-
-const myImage = "/images/self-image.webp";
+import Icon from "../ui/Icon";
 
 export default function HeroSection() {
-  const navigate = useNavigate();
-
-  const handleNavigate = (url) => {
-    navigate(`/${url}`);
-  };
+  const { t } = useLanguage();
+  const h = t.hero;
 
   return (
-    <section>
-      <div className="mt-28 grid grid-cols-1 lg:grid-cols-12">
-        <div className="lg:col-span-8 lg:place-self-start ">
-          <h1 className="mb-6 text-5xl  font-extrabold text-slate-100 lg:text-6xl">
-            <span className="yellow-red bg-clip-text text-transparent">
-              Hello, I'm
-            </span>
-            <br />
-            <TypeAnimation
-              sequence={[
-                // each string is followed by how long (ms) to wait before the next one
-                "Ziyi Xu",
-                1000,
-                "Data Scientist",
-                1000,
-                "Data Analyst",
-                1000,
-                "Software Developer",
-                1000,
-                "interested in machine learning and AI",
-                1000,
-                "looking for a job",
-                1000,
-              ]}
-              wrapper="span"
-              style={{ fontSize: "0.8em" }}
-              speed={20}
-              repeat={Infinity}
-            />
-          </h1>
-          <p className="text-lg text-slate-300 md:text-lg lg:text-xl">
-            Welcome to my <span className="highlight">portfolio</span>! My name
-            is <span className="highlight">Ziyi Xu</span>. I am a{" "}
-            <span className="highlight">data scientist</span> with a background
-            in <span className="highlight">full-stack development</span>. I
-            transitioned from building systems to designing predictive models
-            and analytical solutions that support real-world business decisions.
-          </p>
+    <section id="top" className="relative overflow-hidden pt-32 md:pt-40">
+      {/* soft glow behind the hero */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[820px] -translate-x-1/2 rounded-full bg-orange-500/10 blur-[120px]"
+      />
 
-          <div className="mr-6 mt-4 sm:flex lg:mt-6">
-            <Button
-              type="primary-full"
-              onClick={() => handleNavigate("#contact")}
-            >
-              Hire Me
-            </Button>
-            <DownloadButton type="horrow-full" />
+      <div className="container-page relative">
+        <div className="grid items-center gap-12 md:grid-cols-[1fr_auto] md:gap-16">
+          <div className="animate-fade-up">
+            <p className="eyebrow">{h.eyebrow}</p>
+            <h1 className="mt-5 font-display text-[2.75rem] font-semibold leading-[1.08] tracking-tight text-zinc-50 sm:text-6xl lg:text-7xl">
+              {h.titleLead}
+              <br />
+              <span className="brand-gradient bg-clip-text text-transparent">{h.titleAccent}</span>
+            </h1>
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-zinc-400 md:text-lg">
+              {h.subtitle}
+            </p>
+            <div className="mt-9 flex flex-wrap items-center gap-3">
+              <Button to="/#projects">
+                {h.ctaPrimary}
+                <Icon name="arrowRight" />
+              </Button>
+              <Button to="/#contact" variant="secondary">
+                {h.ctaSecondary}
+              </Button>
+            </div>
+          </div>
+
+          <div className="animate-fade-up justify-self-center [animation-delay:150ms] md:justify-self-end">
+            <div className="relative">
+              <div className="brand-gradient absolute -inset-1 rounded-full opacity-40 blur-xl" />
+              <img
+                src="/images/self-image.webp"
+                alt={h.photoAlt}
+                width={288}
+                height={288}
+                className="relative h-56 w-56 rounded-full border border-white/10 object-cover md:h-72 md:w-72"
+              />
+            </div>
           </div>
         </div>
 
-        <div className="mt-10 place-self-center lg:col-start-10 lg:col-end-13">
-          <img
-            src={myImage}
-            alt="Ziyi Xu"
-            width={300}
-            height={300}
-            className="rounded-full text-slate-300"
-          />
+        <div className="mt-20 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 md:mt-24 lg:grid-cols-4">
+          {h.stats.map((s, i) => (
+            <div key={s.value} className="bg-ink-950 p-5 md:p-6">
+              <div className="animate-fade-up" style={{ animationDelay: `${250 + i * 80}ms` }}>
+                <p className="font-display text-2xl font-semibold text-zinc-50 md:text-3xl">{s.value}</p>
+                <p className="mt-1 text-xs leading-snug text-zinc-500 md:text-sm">{s.label}</p>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>
