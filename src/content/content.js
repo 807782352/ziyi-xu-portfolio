@@ -2,12 +2,13 @@
 // Projects / case studies are in ./projects.js.
 
 const EXPERIENCE_LOGOS = {
+  zte: "/icons/milestones/zte.svg",
   bmo: "/icons/milestones/bmo.svg",
   yuanquan: "/icons/milestones/nanjing-yuanquan.jpg",
   outlier: "/icons/milestones/outlier.jpg",
   google: "/icons/milestones/google.png",
   robomaster: "/icons/milestones/robomaster.png",
-  uoft: null,
+  uoft: "/icons/milestones/uoft.svg",
   waterloo: "/icons/milestones/waterloo.webp",
   mcmaster: "/icons/milestones/mcmaster.webp",
 };
@@ -21,9 +22,9 @@ export const SOCIAL = {
 
 const en = {
   meta: {
-    title: "Ziyi Xu — Data Scientist",
+    title: "Ziyi Xu — Software, Data & AI",
     description:
-      "Data scientist with a software engineering background. Case studies in customer lifetime value modeling and LLM agents.",
+      "Software engineer with a data science background: backend systems, software testing, predictive modeling and LLM applications.",
   },
   nav: {
     about: "About",
@@ -37,11 +38,11 @@ const en = {
     switchLabel: "切换到中文",
   },
   hero: {
-    eyebrow: "Data Scientist · Toronto",
-    titleLead: "Turning data into",
-    titleAccent: "business decisions.",
+    eyebrow: "Software · Data · AI",
+    titleLead: "Software, data",
+    titleAccent: "& AI.",
     subtitle:
-      "I'm Ziyi Xu, a Master of Management Analytics candidate at the University of Toronto with a software engineering background. I build predictive models — from customer lifetime value to LLM agents — and connect them to real business strategy.",
+      "I'm Ziyi Xu, a software engineer with a data science toolkit. I currently work as a software test engineer for wired routers at ZTE in Nanjing, and I hold a Master of Management Analytics from the Rotman School of Management, University of Toronto. My work spans backend systems, software quality, predictive modeling and LLM applications.",
     ctaPrimary: "View case studies",
     ctaSecondary: "Get in touch",
     stats: [
@@ -68,6 +69,14 @@ const en = {
     title: "Where I've worked",
     educationTitle: "Education",
     items: [
+      {
+        logo: EXPERIENCE_LOGOS.zte,
+        org: "ZTE Corporation",
+        role: "Software Test Engineer — Wired Routers",
+        period: "Dec 2026 – Present",
+        location: "Nanjing, China",
+        bullets: ["Software testing for ZTE's wired router products."],
+      },
       {
         logo: EXPERIENCE_LOGOS.bmo,
         org: "BMO Bank of Montreal",
@@ -129,7 +138,7 @@ const en = {
     education: [
       {
         logo: EXPERIENCE_LOGOS.uoft,
-        org: "University of Toronto",
+        org: "University of Toronto — Rotman School of Management",
         role: "Master of Management Analytics (MMA)",
         period: "",
         note: "Practicum with BMO Marketing.",
@@ -154,7 +163,7 @@ const en = {
     label: "Projects",
     title: "Selected work",
     subtitle:
-      "Two case studies from my data science work, followed by engineering projects from my time as a developer.",
+      "Two case studies in data science and AI, followed by software engineering projects.",
     caseStudies: "Case studies",
     engineering: "Engineering projects",
     readCaseStudy: "Read case study",
@@ -200,8 +209,8 @@ const en = {
     label: "Contact",
     title: "Let's work together.",
     subtitle:
-      "I'm open to data science and analytics roles. Email is the fastest way to reach me — or leave a message here.",
-    location: "Toronto, Canada",
+      "Software, testing, data or AI — I'm always happy to connect. Email is the fastest way to reach me, or leave a message here.",
+    location: "Nanjing, China",
     form: {
       firstName: "First name",
       lastName: "Last name",
@@ -224,9 +233,9 @@ const en = {
 
 const zh = {
   meta: {
-    title: "Ziyi Xu — 数据科学家",
+    title: "Ziyi Xu — 软件、数据与 AI",
     description:
-      "拥有软件工程背景的数据科学家，案例包括客户终身价值建模与大模型智能体。",
+      "具备数据科学背景的软件工程师：后端开发、软件测试、预测建模与大模型应用。",
   },
   nav: {
     about: "关于",
@@ -240,11 +249,11 @@ const zh = {
     switchLabel: "Switch to English",
   },
   hero: {
-    eyebrow: "数据科学家 · 多伦多",
-    titleLead: "让数据",
-    titleAccent: "驱动商业决策。",
+    eyebrow: "软件 · 数据 · AI",
+    titleLead: "软件、数据",
+    titleAccent: "与 AI。",
     subtitle:
-      "我是 Ziyi Xu，多伦多大学管理分析硕士（MMA）在读，有软件工程背景。从客户终身价值模型到大模型智能体，我搭建预测模型，并把结果落到真实的业务策略中。",
+      "我是 Ziyi Xu，一名具备数据科学能力的软件工程师。目前在南京中兴通讯担任有线路由软件测试工程师，毕业于多伦多大学罗特曼管理学院管理分析硕士（MMA）项目。我的经历覆盖后端开发、软件质量、预测建模和大模型应用。",
     ctaPrimary: "查看案例",
     ctaSecondary: "联系我",
     stats: [
@@ -271,6 +280,14 @@ const zh = {
     title: "工作经历",
     educationTitle: "教育背景",
     items: [
+      {
+        logo: EXPERIENCE_LOGOS.zte,
+        org: "中兴通讯",
+        role: "软件测试工程师（有线路由）",
+        period: "2026.12 – 至今",
+        location: "中国 南京",
+        bullets: ["负责中兴通讯有线路由器产品的软件测试。"],
+      },
       {
         logo: EXPERIENCE_LOGOS.bmo,
         org: "BMO 蒙特利尔银行",
@@ -330,7 +347,7 @@ const zh = {
     education: [
       {
         logo: EXPERIENCE_LOGOS.uoft,
-        org: "多伦多大学",
+        org: "多伦多大学 罗特曼管理学院",
         role: "管理分析硕士（MMA）",
         period: "",
         note: "与 BMO 市场部合作完成实践项目。",
@@ -354,7 +371,7 @@ const zh = {
   projects: {
     label: "项目",
     title: "精选作品",
-    subtitle: "两个数据科学方向的案例，以及我做开发时期的工程项目。",
+    subtitle: "两个数据科学与 AI 方向的案例，以及软件工程项目。",
     caseStudies: "案例研究",
     engineering: "工程项目",
     readCaseStudy: "阅读案例",
@@ -399,8 +416,8 @@ const zh = {
   contact: {
     label: "联系",
     title: "期待与你合作。",
-    subtitle: "我正在寻找数据科学与数据分析相关的工作机会。邮件是最快的联系方式，也可以直接在这里留言。",
-    location: "加拿大 多伦多",
+    subtitle: "软件开发、测试、数据还是 AI，都欢迎交流。邮件是最快的联系方式，也可以直接在这里留言。",
+    location: "中国 南京",
     form: {
       firstName: "名",
       lastName: "姓",
