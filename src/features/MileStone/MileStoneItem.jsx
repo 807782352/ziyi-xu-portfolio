@@ -18,10 +18,10 @@ export default function MileStoneItem({ mileStoneItem, index }) {
       {/* right container style */}
       {index % 2 !== 0 && <VerticalLine imgUrl={imgUrl} />}
 
-      <div id="milestone-container" className={containerStyle}>
+      <div className={containerStyle}>
         <span className="mx-4 my-2 inline-block text-slate-300">📅 {time}</span>
 
-        <div id="text-box" className={borderStyle}>
+        <div className={borderStyle}>
           <h2 className="text-xl font-bold ">{title}</h2>
           <span className="px-1 text-sm italic text-slate-300">📍 {venue}</span>
           <div className="mt-2 px-6 text-left text-slate-200">
@@ -43,7 +43,6 @@ export default function MileStoneItem({ mileStoneItem, index }) {
 function VerticalLine({ imgUrl }) {
   return (
     <div
-      id="vertical-timeline"
       className="hidden md:col-span-1 md:col-start-5 md:flex md:h-full md:w-full md:items-center md:justify-center"
     >
       <div className="h-full w-1 bg-orange-400"></div>

@@ -1,8 +1,8 @@
 export default function SectionHeader({ title, subtitle, id }) {
   return (
     <>
-      <h2 className=" text-center text-white pt-28 -mt-28" id={id}>
-        <span className="border-b-2 border-inherit border-orange-400 py-1 text-4xl font-bold uppercase tracking-[0.2em]">
+      <h2 className="-mt-28 pt-28 text-center text-white" id={id}>
+        <span className="border-b-2 border-orange-400 py-1 text-3xl font-bold uppercase tracking-[0.15em] sm:text-4xl sm:tracking-[0.2em]">
           {title}
         </span>
       </h2>

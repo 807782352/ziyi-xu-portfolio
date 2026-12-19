@@ -51,10 +51,12 @@
   transform: translateX(0);
 }
 
-/* custom-font */
+/* custom-font: subset to the single glyph "熠" used in the logo (2 MB -> <1 KB).
+   To use more characters, re-subset the original font with fontTools' pyftsubset. */
 @font-face {
   font-family: "Maoti";
-  src: url("./fonts/maoti.ttf") format("truetype");
+  src: url("./fonts/maoti-subset.woff2") format("woff2");
   font-weight: bold;
   font-style: normal;
+  font-display: block;
 }

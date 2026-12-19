@@ -1,12 +1,19 @@
-import MyResume from "/resume/ZiyiXuResume.pdf";
+import Button from "./Button";
 
-export default function DownloadButton() {
+const RESUME_URL = "/resume/ZiyiXuResume.pdf";
+
+export default function DownloadButton({ type = "primary-slate-800", addClass }) {
   return (
-    <a href={MyResume} download="Resume-Ziyi-Xu">
-      <div className="flex justify-center gap-1">
+    <Button
+      type={type}
+      href={RESUME_URL}
+      download="Resume-Ziyi-Xu.pdf"
+      addClass={addClass}
+    >
+      <span className="flex items-center justify-center gap-1">
         <span className="material-symbols-outlined">download</span>
         <span>Download CV</span>
-      </div>
-    </a>
+      </span>
+    </Button>
   );
 }

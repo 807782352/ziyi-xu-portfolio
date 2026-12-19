@@ -1,7 +1,8 @@
-import { useState, useTransition } from "react";
-import MyImage from "/images/hero-image.jpg";
+import { useState } from "react";
 import TabButton from "../ui/TabButton";
 import SectionHeader from "../ui/SectionHeader";
+
+const MyImage = "/images/hero-image.webp";
 
 const TAB_DATA = [
   {
@@ -55,7 +56,7 @@ const TAB_DATA = [
           working with SQL and machine learning frameworks.
         </p>
         <p>
-          While designing on CRM systems for my aunt's restaurant, I began to
+          While designing CRM systems for my aunt's restaurant, I began to
           recognize how important data was to every business decision. Beyond
           building features and maintaining systems, I became curious about the
           patterns hidden within the data itself. With the rapid development of
@@ -106,14 +107,14 @@ export default function About() {
     <section className="container  mx-auto mt-20 text-white">
       <SectionHeader
         title="About Me"
-        subtitle="A breif intro at my journey in tech"
+        subtitle="A brief intro to my journey in tech"
         id="about"
       />
 
       <div className="grid grid-flow-row place-items-center gap-4 md:mt-16 md:grid-cols-12 md:grid-rows-none  md:place-items-start">
         <img
           src={MyImage}
-          alt="Ziyi Xu's Image"
+          alt="Ziyi Xu"
           className="mt-14 w-[350px]  md:col-start-2 md:col-end-5 md:w-[300px]"
         />
 

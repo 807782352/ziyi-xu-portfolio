@@ -1,8 +1,9 @@
 import { TypeAnimation } from "react-type-animation";
-import myImage from "/images/self-image.jpg";
 import Button from "../ui/Button";
 import DownloadButton from "../ui/DownloadButton";
 import { useNavigate } from "react-router-dom";
+
+const myImage = "/images/self-image.webp";
 
 export default function HeroSection() {
   const navigate = useNavigate();
@@ -22,9 +23,9 @@ export default function HeroSection() {
             <br />
             <TypeAnimation
               sequence={[
-                // Same substring at the start will only be typed out once, initially
+                // each string is followed by how long (ms) to wait before the next one
                 "Ziyi Xu",
-                1000, // wait 1s before replacing "Mice" with "Hamsters"
+                1000,
                 "Data Scientist",
                 1000,
                 "Data Analyst",
@@ -33,7 +34,7 @@ export default function HeroSection() {
                 1000,
                 "interested in machine learning and AI",
                 1000,
-                "seeking for a job",
+                "looking for a job",
                 1000,
               ]}
               wrapper="span"
@@ -58,16 +59,14 @@ export default function HeroSection() {
             >
               Hire Me
             </Button>
-            <Button type="horrow-full">
-              <DownloadButton />
-            </Button>
+            <DownloadButton type="horrow-full" />
           </div>
         </div>
 
         <div className="mt-10 place-self-center lg:col-start-10 lg:col-end-13">
           <img
             src={myImage}
-            alt="hero image"
+            alt="Ziyi Xu"
             width={300}
             height={300}
             className="rounded-full text-slate-300"

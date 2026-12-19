@@ -14,7 +14,7 @@ import Button from "../ui/Button";
 const PROJECTS_DATA = [
   {
     title: "EpicEats",
-    imgUrl: "/images/project-epiceats.png",
+    imgUrl: "/images/project-epiceats.webp",
     repoUrl:
       "https://github.com/807782352/epic-eats",
     demoUrl: "",
@@ -36,7 +36,7 @@ const PROJECTS_DATA = [
   },
   {
     title: "tripedia",
-    imgUrl: "/images/project-tripedia.png",
+    imgUrl: "/images/project-tripedia.webp",
     repoUrl:
       "https://github.com/807782352/Codes_Projects/tree/main/Tripedia-main",
     demoUrl: "",
@@ -58,7 +58,7 @@ const PROJECTS_DATA = [
 
   {
     title: "mec-covid-tracker",
-    imgUrl: "/images/project-covid-tracker.png",
+    imgUrl: "/images/project-covid-tracker.webp",
     repoUrl: "https://github.com/807782352/mec-covid-tracker-restored",
     demoUrl: "https://mec-covid-tracker-restored.vercel.app/",
     techs: ["JavaScript", "React", "CSS", "HTML", "MaterialUI", "Leaflet"],
@@ -68,7 +68,7 @@ const PROJECTS_DATA = [
 
   {
     title: "reggie-takeout",
-    imgUrl: "/images/project-reggie.png",
+    imgUrl: "/images/project-reggie.webp",
     repoUrl: "https://github.com/807782352/reggie_food_delivery",
     demoUrl: "",
     techs: [
@@ -87,7 +87,7 @@ const PROJECTS_DATA = [
 
   {
     title: "Hand Motion Supporting Device",
-    imgUrl: "/images/project-hmsd.jpg",
+    imgUrl: "/images/project-hmsd.webp",
     repoUrl: "https://github.com/807782352/Codes_Projects/tree/main/capstone_HMSD",
     demoUrl: "https://www.youtube.com/watch?v=iIK4KwtpoCI",
     techs: [
@@ -102,7 +102,7 @@ const PROJECTS_DATA = [
 
   {
     title: "popcorn-movie",
-    imgUrl: "/images/project-movie.png",
+    imgUrl: "/images/project-movie.webp",
     repoUrl: "https://github.com/807782352/popcorn-movie",
     demoUrl: "https://popcorn-movie-eight.vercel.app/",
     techs: ["JavaScript", "React", "CSS", "HTML"],
@@ -111,7 +111,7 @@ const PROJECTS_DATA = [
   },
   {
     title: "react-quiz",
-    imgUrl: "/images/project-react-quiz.png",
+    imgUrl: "/images/project-react-quiz.webp",
     repoUrl: "https://github.com/807782352/react-quiz",
     demoUrl: "https://react-quiz-three-neon.vercel.app/",
     techs: ["JavaScript", "React", "CSS", "HTML", "React Context"],
@@ -120,7 +120,7 @@ const PROJECTS_DATA = [
   },
   {
     title: "fast pizza",
-    imgUrl: "/images/project-pizza.png",
+    imgUrl: "/images/project-pizza.webp",
     repoUrl: "https://github.com/807782352/fast-react-pizza",
     demoUrl: "https://fast-react-pizza-chi.vercel.app/",
     techs: [
@@ -136,7 +136,7 @@ const PROJECTS_DATA = [
   },
   {
     title: "worldwise tracker",
-    imgUrl: "/images/project-worldwise.png",
+    imgUrl: "/images/project-worldwise.webp",
     repoUrl: "https://github.com/807782352/react-worldwise",
     demoUrl: "https://react-worldwise-rosy.vercel.app/",
     techs: ["JavaScript", "React", "Tailwind CSS", "HTML", "React Context"],
@@ -145,7 +145,7 @@ const PROJECTS_DATA = [
   },
   {
     title: "redux-shopping",
-    imgUrl: "/images/project-redux-shopping.png",
+    imgUrl: "/images/project-redux-shopping.webp",
     repoUrl: "https://github.com/807782352/redux-shopping",
     demoUrl: "https://redux-shopping-beta.vercel.app/",
     techs: ["JavaScript", "React", "CSS", "HTML", "BootStrap", "React-Redux"],
